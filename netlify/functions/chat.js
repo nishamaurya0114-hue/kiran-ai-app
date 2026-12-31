@@ -25,7 +25,7 @@ exports.handler = async (event) => {
     }
 
     const body = {
-      model: "gemini-3.8-flash",
+      model: "gemini-2.5-flash",
       input: previousInteractionId
         ? message
         : "You are Kiran, a friendly conversational AI. Reply naturally in casual Hinglish, understand context, and give helpful answers. User message: " + message
