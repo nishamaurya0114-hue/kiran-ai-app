@@ -100,16 +100,19 @@ align-self:flex-end;
 </form>
 
 <script>
-const chat=document.getElementById("chat");
-const form=document.getElementById("composer");
-const message=document.getElementById("message");
 
-function addMessage(text,type=""){
-const bubble=document.createElement("div");
-bubble.className="bubble "+type;
-bubble.textContent=text;
-chat.appendChild(bubble);
-chat.scrollTop=chat.scrollHeight;
+const chat = document.getElementById("chat");
+const form = document.getElementById("composer");
+const message = document.getElementById("message");
+const photo = document.getElementById("photo");
+
+function addMessage(text, type = "") {
+  const bubble = document.createElement("div");
+  bubble.className = "bubble " + type;
+  bubble.textContent = text;
+  chat.appendChild(bubble);
+  chat.scrollTop = chat.scrollHeight;
+  return bubble;
 }
 
 let previousInteractionId = null;
@@ -140,7 +143,7 @@ form.addEventListener("submit", async function(e) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Something went wrong");
+      throw new Error(data.error || "Gemini connection failed");
     }
 
     previousInteractionId = data.interactionId;
@@ -150,26 +153,29 @@ form.addEventListener("submit", async function(e) {
 
   } catch (error) {
     loading.remove();
-    addMessage("Sorry, abhi connect nahi ho pa raha. Please try again.");
+    addMessage("Connection error: " + error.message);
   }
 });
 
+photo.addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
 
+  const img = document.createElement("img");
+  img.src = URL.createObjectURL(file);
+  img.className = "sent";
+  chat.appendChild(img);
 
-const img=document.createElement("img");
-img.src=URL.createObjectURL(file);
-img.className="sent";
-chat.appendChild(img);
-
-addMessage("Photo aa gayiii! ❤️");
-e.target.value="";
+  addMessage("Photo selected! ❤️");
+  e.target.value = "";
 });
 
-if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("./sw.js").catch(()=>{});
-});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
 }
+
 </script>
 
 </body>
