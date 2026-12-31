@@ -112,31 +112,49 @@ chat.appendChild(bubble);
 chat.scrollTop=chat.scrollHeight;
 }
 
-form.addEventListener("submit",function(e){
-e.preventDefault();
+let previousInteractionId = null;
 
-const text=message.value.trim();
-if(!text)return;
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-addMessage(text,"mine");
-message.value="";
+  const text = message.value.trim();
+  if (!text) return;
 
-setTimeout(()=>{
-const replies=[
-"Hiiii 😄 kya haal haiii?",
-"Achhaaa, phir bataooo!",
-"Ohooo, samajh gayiii 😁",
-"Haan bolo, main sun rahi hoon!",
-"Achhaaa 😂 aur kya hua?"
-];
+  addMessage(text, "mine");
+  message.value = "";
 
-addMessage(replies[Math.floor(Math.random()*replies.length)]);
-},600);
+  const loading = addMessage("Kiran is typing...");
+
+  try {
+    const response = await fetch("/.netlify/functions/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: text,
+        previousInteractionId: previousInteractionId
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Something went wrong");
+    }
+
+    previousInteractionId = data.interactionId;
+    loading.remove();
+
+    addMessage(data.reply || "Koi reply nahi mila 😅");
+
+  } catch (error) {
+    loading.remove();
+    addMessage("Sorry, abhi connect nahi ho pa raha. Please try again.");
+  }
 });
 
-document.getElementById("photo").addEventListener("change",function(e){
-const file=e.target.files[0];
-if(!file)return;
+
 
 const img=document.createElement("img");
 img.src=URL.createObjectURL(file);
