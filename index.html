@@ -176,7 +176,12 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
+let userId = localStorage.getItem("kiran_user_id");
 
+if (!userId) {
+  userId = crypto.randomUUID();
+  localStorage.setItem("kiran_user_id", userId);
+} 
 </script>
 
 </body>
