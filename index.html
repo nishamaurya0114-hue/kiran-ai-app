@@ -1,188 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101321">
-<link rel="manifest" href="manifest.webmanifest">
-<title>Kiran AI</title>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03070b"><title>KIRAN // Neural Interface</title>
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:linear-gradient(145deg,#151c45,#34205b,#152d52);
-color:white;
-height:100dvh;
-display:flex;
-flex-direction:column;
-}
-header{
-background:#101321;
-padding:15px;
-display:flex;
-align-items:center;
-gap:12px;
-}
-.avatar{
-width:44px;height:44px;
-border-radius:50%;
-background:linear-gradient(135deg,#7c3aed,#38bdf8);
-display:grid;place-items:center;
-font-size:22px;font-weight:bold;
-}
-.status{font-size:12px;color:#b8bed5}
-#chat{
-flex:1;overflow-y:auto;
-padding:15px;
-display:flex;flex-direction:column;gap:12px;
-}
-.bubble{
-max-width:82%;
-padding:12px 15px;
-border-radius:18px;
-background:#292e49;
-align-self:flex-start;
-overflow-wrap:anywhere;
-}
-.mine{
-background:#6551d8;
-align-self:flex-end;
-}
-#composer{
-display:flex;gap:8px;
-padding:10px;
-background:#101321;
-padding-bottom:max(10px,env(safe-area-inset-bottom));
-}
-input[type=text]{
-flex:1;min-width:0;
-border:0;border-radius:22px;
-padding:13px;background:#292e49;
-color:white;font-size:16px;
-}
-button,.pick{
-border:0;border-radius:22px;
-padding:12px 16px;
-background:#7564e8;color:white;
-font-size:16px;
-}
-#photo{display:none}
-img.sent{
-max-width:220px;
-max-height:260px;
-border-radius:14px;
-align-self:flex-end;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<div class="avatar">K</div>
-<div>
-<b>kirannn_11</b>
-<div class="status">Kiran AI</div>
+:root{--bg:#03070b;--surface:#071119;--surface2:#0a1821;--edge:#123441;--cyan:#00eaff;--blue:#087dff;--green:#49ff9b;--text:#e9fbff;--muted:#78949f}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -20%,#073348 0,transparent 48%),linear-gradient(180deg,#040b11,#020609 75%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(#0b5c6b 1px,transparent 1px),linear-gradient(90deg,#0b5c6b 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.app{width:min(100%,540px);margin:auto;min-height:100vh;padding:18px 17px calc(100px + env(safe-area-inset-bottom));position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:3px 0 22px;border-bottom:1px solid #102630}
+.identity{display:flex;align-items:center;gap:11px}.mark{width:43px;height:43px;position:relative;display:grid;place-items:center;border:1px solid #087a91;background:linear-gradient(145deg,#092b38,#061117);border-radius:13px;box-shadow:0 0 18px #00dfff28,inset 0 0 15px #00dfff12;color:var(--cyan);font-size:23px}.mark:after{content:"";position:absolute;inset:-4px;border:1px solid #00eaff40;border-radius:16px;transform:rotate(45deg)}
+.brand{font-weight:850;letter-spacing:2px;font-size:16px}.brand small{display:block;color:#6e929d;font-size:9px;letter-spacing:3px;margin-top:3px}.live{font-size:9px;letter-spacing:1.5px;color:var(--green);border:1px solid #17563f;background:#06170f;padding:8px 9px;border-radius:6px;box-shadow:0 0 14px #35ff9a12}.live i{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green);margin-right:6px}
+.page{display:none}.page.active{display:block}.overline{font-size:10px;letter-spacing:3px;color:var(--cyan);font-weight:700}.hero{padding:25px 0 10px}.hero h1{font-size:clamp(34px,9vw,47px);line-height:1.02;letter-spacing:-2px;margin:12px 0 12px;font-weight:850}.hero h1 span{color:var(--cyan);text-shadow:0 0 20px #00dfff55}.hero p,.muted{color:var(--muted);font-size:13px;line-height:1.65;margin:0;max-width:390px}
+.core{height:225px;margin:12px -5px 8px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #0c2b37;border-radius:22px;background:linear-gradient(145deg,#06131b,#03090e 65%);box-shadow:inset 0 0 35px #00a8c414,0 12px 45px #0008}
+.core:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#0c63701a 6px),linear-gradient(90deg,transparent,#00dfff0a,transparent);opacity:.7}
+.core-grid{position:absolute;width:205px;height:205px;border:1px solid #00dfff24;transform:rotate(45deg);background:linear-gradient(90deg,transparent 49.7%,#00dfff24 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#00dfff24 50%,transparent 50.3%);animation:gridspin 26s linear infinite}
+.core-grid:before,.core-grid:after{content:"";position:absolute;inset:20px;border:1px solid #35ff9a55}.core-grid:after{inset:42px;border-color:#00dfff55}
+@keyframes gridspin{to{transform:rotate(405deg)}}
+.beam{position:absolute;width:78%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--green),transparent);box-shadow:0 0 12px var(--cyan);animation:scan 3.5s ease-in-out infinite}.beam.b2{transform:rotate(90deg);animation-delay:-1.7s;opacity:.55}@keyframes scan{0%,100%{opacity:.1;transform:translateY(-65px)}50%{opacity:1;transform:translateY(65px)}}
+.readout{position:absolute;z-index:2;font:10px ui-monospace,monospace;letter-spacing:2px;color:#a8faff;text-shadow:0 0 12px #00eaff;top:16px;left:16px}.readout.right{left:auto;right:16px;text-align:right;color:#75ffba}.core-center{position:relative;z-index:3;text-align:center}.glyph{font-size:44px;color:var(--cyan);text-shadow:0 0 10px #00eaff,0 0 35px #008bff;line-height:1;animation:pulse 2.8s ease-in-out infinite}.core-center strong{display:block;margin-top:12px;font-size:11px;letter-spacing:4px}.core-center small{display:block;color:#6e929d;font:9px ui-monospace,monospace;letter-spacing:2px;margin-top:5px}@keyframes pulse{50%{text-shadow:0 0 18px #00eaff,0 0 50px #008bff;transform:scale(1.08)}}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 22px}.metric{background:#07141b;border:1px solid #10313b;border-radius:10px;padding:11px 9px}.metric b{font:700 14px ui-monospace,monospace;color:var(--green)}.metric small{display:block;color:#67818a;font-size:8px;letter-spacing:1.4px;margin-top:5px}
+.labelrow{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}.labelrow b{font-size:11px;letter-spacing:2px}.labelrow span{font-size:9px;color:#5c8490;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feature{position:relative;overflow:hidden;text-align:left;min-height:119px;padding:15px;border-radius:13px;color:var(--text);background:linear-gradient(145deg,#0a1b24,#061016);border:1px solid #143641;transition:.2s}.feature:before{content:"";position:absolute;width:80px;height:80px;right:-35px;top:-38px;border:1px solid #00dfff38;transform:rotate(45deg);box-shadow:0 0 20px #00dfff10}.feature:active{border-color:var(--cyan);transform:scale(.985)}.feature .symbol{font-size:22px;color:var(--cyan);text-shadow:0 0 15px #00eaff66}.feature b{display:block;font-size:13px;margin-top:13px}.feature small{display:block;color:#77929b;font-size:10px;margin-top:4px}
+h2{font-size:25px;letter-spacing:-.7px;margin:9px 0 6px}.chatpanel{margin-top:18px;height:calc(100vh - 235px);min-height:390px;display:flex;flex-direction:column;border:1px solid #143641;border-radius:16px;background:linear-gradient(160deg,#08151d,#040a0f);padding:11px;box-shadow:0 15px 40px #0006}.messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:11px;padding:5px 2px 15px}.msg{max-width:88%;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.6;white-space:pre-wrap}.bot{align-self:flex-start;background:#0b202a;border:1px solid #164553}.user{align-self:flex-end;background:linear-gradient(135deg,#06445b,#075038);border:1px solid #0c8a83}.composer{display:flex;gap:7px;align-items:center;border:1px solid #1a4652;background:#03090e;border-radius:12px;padding:6px}.composer input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px 5px;font-size:13px}.ctl{width:39px;height:39px;border-radius:10px;border:1px solid #12677a;background:#08232e;color:var(--cyan)}.send{border:0;background:linear-gradient(135deg,#00dfff,#39f69b);color:#001014;font-weight:900}
+.panel{position:relative;overflow:hidden;margin-top:14px;padding:17px;border:1px solid #153a44;border-radius:14px;background:linear-gradient(140deg,#0a1b23,#050d12)}.panel:after{content:"";position:absolute;right:-25px;bottom:-45px;width:110px;height:110px;border:1px solid #00dfff26;transform:rotate(45deg)}.panel h3{margin:0 0 7px;font-size:15px}.panel p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.chip{display:inline-block;margin-top:12px;padding:5px 8px;border:1px solid #176348;color:var(--green);font:9px ui-monospace,monospace;letter-spacing:1px;border-radius:5px}
+ .photo-preview{padding:8px 4px 10px;color:#86aab4;font-size:11px}.photo-preview img{display:block;max-width:130px;max-height:110px;border-radius:9px;border:1px solid #176579;margin-bottom:5px}.voice-row{display:flex;justify-content:space-between;align-items:center;padding:9px 4px 2px;color:#7e9ca6;font-size:10px}.voice-row label{display:flex;align-items:center;gap:6px}.voice-row input{accent-color:#00eaff}.voice-row span{letter-spacing:1.5px;color:#48dca0;font-size:9px}
+nav{position:fixed;z-index:9;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(500px,calc(100% - 24px));display:flex;justify-content:space-around;padding:8px 5px;background:#050d13ed;border:1px solid #17404b;border-radius:15px;backdrop-filter:blur(20px);box-shadow:0 0 30px #00bde512,0 12px 35px #000b}nav button{border:0;background:transparent;color:#66818b;font-size:9px;letter-spacing:.5px;padding:5px 13px;min-width:61px}nav button span{display:block;font-size:19px;margin-bottom:3px}nav button.active{color:var(--cyan);text-shadow:0 0 12px #00eaff77}
+</style></head>
+<body><div class="app">
+<header><div class="identity"><div class="mark">⌘</div><div class="brand">KIRAN<small>NEURAL INTERFACE / 01</small></div></div><div class="live"><i></i>ONLINE</div></header>
+<main id="home" class="page active">
+<section class="hero"><div class="overline">✦ PERSONAL INTELLIGENCE SYSTEM</div><h1>Beyond the<br><span>ordinary.</span></h1><p>A sharper space to think, explore and create. Your AI workspace starts here.</p></section>
+<section class="core"><div class="core-grid"></div><div class="beam"></div><div class="beam b2"></div><div class="readout">KRN / CORE-01<br>NEURAL LINK</div><div class="readout right">STATUS: ACTIVE<br>SECURE SESSION</div><div class="core-center"><div class="glyph">⌘</div><strong>KIRAN SYSTEM</strong><small>READY FOR INPUT</small></div></section>
+<div class="metrics"><div class="metric"><b>ONLINE</b><small>SYSTEM</small></div><div class="metric"><b>01</b><small>ACTIVE CORE</small></div><div class="metric"><b>∞</b><small>IDEAS AHEAD</small></div></div>
+<div class="labelrow"><b>COMMAND DECK</b><span>SELECT MODULE ↗</span></div>
+<div class="grid">
+<button class="feature" onclick="showPage('chat')"><div class="symbol">⌁</div><b>AI Conversation</b><small>Talk naturally with Kiran</small></button>
+<button class="feature" onclick="showPage('create')"><div class="symbol">✧</div><b>Creative Lab</b><small>Explore creation tools</small></button>
+<button class="feature" onclick="showPage('explore')"><div class="symbol">◈</div><b>Discover</b><small>Explore your AI space</small></button>
+<button class="feature" onclick="startVoice()"><div class="symbol">◉</div><b>Voice Link</b><small>Speak to get started</small></button>
+</div></main>
+<main id="chat" class="page"><div class="overline">MODULE / 02 — CONVERSATION</div><h2>Talk to Kiran.</h2><p class="muted">Your conversation, in a focused workspace.</p><div class="chatpanel"><div id="messages" class="messages"><div class="msg bot">Hey! 👋 Main Kiran hoon. Batao, aaj kya karna hai?</div></div><div id="photoPreview" class="photo-preview" hidden></div><div class="composer"><button class="ctl" onclick="document.getElementById('photo').click()" aria-label="Choose photo">＋</button><input id="photo" type="file" accept="image/*" hidden><button class="ctl" onclick="startVoice()" aria-label="Voice input">◉</button><input id="prompt" placeholder="Type your message..." autocomplete="off"><button class="ctl send" onclick="sendMessage()">➤</button></div><div class="voice-row"><label><input id="voiceOutput" type="checkbox" checked> Read Kiran's replies aloud</label><span>VOICE OUTPUT</span></div></div></main>
+<main id="create" class="page"><div class="overline">MODULE / 03 — CREATIVE LAB</div><h2>Build your next idea.</h2><p class="muted">A dedicated space for creative workflows.</p><div class="panel"><h3>✧ Image generation</h3><p>Image generation is not connected yet. This is a visual interface preview; no image is generated until a compatible service is integrated.</p><span class="chip">SERVICE NOT CONNECTED</span></div><div class="panel"><h3>▧ Image understanding</h3><p>Photo analysis is not connected yet. The current chat backend handles text conversations.</p><span class="chip">SERVICE NOT CONNECTED</span></div></main>
+<main id="explore" class="page"><div class="overline">MODULE / 04 — EXPLORE</div><h2>Explore capabilities.</h2><p class="muted">A clean command center for the things you can do with Kiran.</p><div class="panel"><h3>⌁ Natural conversations</h3><p>Ask questions, brainstorm, learn and plan in everyday language.</p></div><div class="panel"><h3>◉ Voice interaction</h3><p>Voice input uses browser speech recognition where supported. Microphone permission may be required.</p></div><div class="panel"><h3>▣ Focused workspace</h3><p>Move between chat, creative tools and discovery without clutter.</p></div></main>
 </div>
-</header>
-
-<main id="chat"></main>
-
-<form id="composer">
-<label class="pick">
-＋
-<input id="photo" type="file" accept="image/*">
-</label>
-<input id="message" type="text" placeholder="Message..." autocomplete="off">
-<button type="submit">Send</button>
-</form>
-
+<nav><button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>HOME</button><button data-page="chat" onclick="showPage('chat')"><span>⌁</span>CHAT</button><button data-page="create" onclick="showPage('create')"><span>✧</span>CREATE</button><button data-page="explore" onclick="showPage('explore')"><span>◈</span>EXPLORE</button></nav>
 <script>
+let previousInteractionId=null;
+let userId=localStorage.getItem("kiran_user_id");
+if(!userId){userId=crypto.randomUUID?crypto.randomUUID():"kiran-"+Date.now();localStorage.setItem("kiran_user_id",userId)}
+let selectedPhotoUrl=null;
 
-const chat = document.getElementById("chat");
-const form = document.getElementById("composer");
-const message = document.getElementById("message");
-const photo = document.getElementById("photo");
-
-function addMessage(text, type = "") {
-  const bubble = document.createElement("div");
-  bubble.className = "bubble " + type;
-  bubble.textContent = text;
-  chat.appendChild(bubble);
-  chat.scrollTop = chat.scrollHeight;
-  return bubble;
+function showPage(id){
+  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
 }
-
-let previousInteractionId = null;
-
-form.addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const text = message.value.trim();
-  if (!text) return;
-
-  addMessage(text, "mine");
-  message.value = "";
-
-  const loading = addMessage("Kiran is typing...");
-
-  try {
-    const response = await fetch("/.netlify/functions/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: text,
-        previousInteractionId: previousInteractionId,
-        userId: userId
-      })
+function addMessage(t,c){
+  let e=document.createElement("div");e.className="msg "+c;e.textContent=t;
+  document.getElementById("messages").appendChild(e);
+  document.getElementById("messages").scrollTop=999999;
+  return e;
+}
+function speakReply(text){
+  if(!document.getElementById("voiceOutput").checked || !("speechSynthesis" in window))return;
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang="hi-IN";
+  utterance.rate=1;
+  window.speechSynthesis.speak(utterance);
+}
+async function sendMessage(){
+  let input=document.getElementById("prompt"),message=input.value.trim();
+  if(!message)return;
+  input.value="";
+  addMessage(message,"user");
+  let loading=addMessage("Kiran is thinking...","bot");
+  try{
+    let response=await fetch("/.netlify/functions/chat",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message,previousInteractionId,userId})
     });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Gemini connection failed");
-    }
-
-    previousInteractionId = data.interactionId;
-    loading.remove();
-
-    addMessage(data.reply || "Koi reply nahi mila 😅");
-
-  } catch (error) {
-    loading.remove();
-    addMessage("Connection error: " + error.message);
+    let data=await response.json();
+    if(!response.ok)throw new Error(data.error||"Request failed");
+    let reply=data.reply||"Koi reply nahi mila.";
+    loading.textContent=reply;
+    previousInteractionId=data.interactionId||previousInteractionId;
+    speakReply(reply);
+  }catch(error){
+    loading.textContent="Connection error: "+(error.message||"Please try again.");
   }
-});
-
-photo.addEventListener("change", function(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-
-  const img = document.createElement("img");
-  img.src = URL.createObjectURL(file);
-  img.className = "sent";
-  chat.appendChild(img);
-
-  addMessage("Photo selected! ❤️");
-  e.target.value = "";
-});
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
 }
-let userId = localStorage.getItem("kiran_user_id");
+document.getElementById("prompt").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
 
-if (!userId) {
-  userId = crypto.randomUUID();
-  localStorage.setItem("kiran_user_id", userId);
-} 
-</script>
-
-</body>
-</html>
+document.getElementById("photo").addEventListener("change",function(e){
+  const file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  if(selectedPhotoUrl)URL.revokeObjectURL(selectedPhotoUrl);
+  selectedPhotoUrl=URL.createObjectURL(file);
+  const preview=document.getElementById("photoPreview");
+  preview.hidden=false;
+  preview.replaceChildren();
+  const img=document.createElement("img");img.src=selectedPhotoUrl;img.alt="Selected photo preview";
+  const note=document.createElement("span");note.textContent="Photo selected for preview. Image analysis is not connected yet.";
+  preview.append(img,note);
+  addMessage("Photo selected for preview. ❤️","bot");
+  e.target.value="";
+});
+function startVoice(){
+  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Speech){alert("Voice input is not supported in this browser. Try Chrome.");return;}
+  const recognition=new Speech();recognition.lang="hi-IN";recognition.interimResults=false;
+  recognition.onresult=e=>{showPage("chat");document.getElementById("prompt").value=e.results[0][0].transcript;sendMessage()};
+  recognition.onerror=()=>alert("Microphone permission ya speech service check karo.");
+  recognition.start();
+}
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script></body></html>
